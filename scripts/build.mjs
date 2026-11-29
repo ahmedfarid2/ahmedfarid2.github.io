@@ -4947,7 +4947,7 @@ async function snapshotVariant({ page, spec, lang, locales }) {
           const tag = card && card.querySelector('.price-tag');
           const key = card && card.querySelector('.price-key');
           const cta = card && card.querySelector('a.price-cta');
-          if (!tag || !key || !cta) { warnings.push(`buyer copy: #plan-${plan} has no tagline, key list or button — fit, scope and form link left out`); return; }
+          if (!tag || !key || !cta) throw new Error(`Buyer copy: #plan-${plan} has no tagline, key list or button — fit, scope and form link cannot be added`);
           const line = (cls, label, text) => { const p = el('p', cls); p.append(el('span', 'price-fit-l', label), document.createTextNode(text)); return p; };
           tag.after(line('price-fit', B.fitLabel, B.fit[i]));
           key.after(line('price-fit price-limit', B.limitLabel, B.limit[i]));
@@ -4962,7 +4962,7 @@ async function snapshotVariant({ page, spec, lang, locales }) {
           for (const [term, text] of B.assure.items) { const row = el('div'); row.append(el('dt', null, term), el('dd', null, text)); dl.append(row); }
           box.append(dl);
           terms.after(box);
-        } else warnings.push('buyer copy: /services/ price terms not found — "before you commit" left out');
+        } else throw new Error('Buyer copy: /services/ price terms not found — "before you commit" cannot be placed');
       }
       // Case studies, in the order a buyer reads them: the business problem
       // and who uses the product, the live product, what was built and what
@@ -5001,7 +5001,7 @@ async function snapshotVariant({ page, spec, lang, locales }) {
             next.append(svc);
           }
           body.append(next);
-        } else warnings.push(`buyer copy: case ${slug} is not laid out as expected (problem, approach, impact, deep dive, role, provenance) — left in the export’s order`);
+        } else throw new Error(`Buyer copy: case ${slug} is not laid out as expected (problem, approach, impact, deep dive, role, provenance)`);
       }
       if (pageSpec.key === 'contact') {
         set('#connect .section-title', B.contactTitle);
@@ -5059,7 +5059,7 @@ async function snapshotVariant({ page, spec, lang, locales }) {
           const pick = el('script');
           pick.textContent = `(function(){var m=/[?&]plan=(review|build|monthly)(&|$)/.exec(location.search),s=document.getElementById('pf-need'),v=${JSON.stringify(names)};if(m&&s)s.value=v[m[1]]})()`;
           form.after(pick);
-        } else warnings.push('buyer copy: /contact/ project form not as expected — discovery fields left out');
+        } else throw new Error('Buyer copy: /contact/ project form not as expected — discovery fields cannot be added');
       }
     }
 

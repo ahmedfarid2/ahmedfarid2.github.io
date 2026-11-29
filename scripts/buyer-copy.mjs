@@ -59,7 +59,7 @@ export const BUYER_COPY = {
       next: 'Tell us who will use your product and what should change. A few lines are enough.',
       nextCta: 'Describe your project',
       usersBy: {
-        'qoralia': 'City officials and their climate teams, who plan emission reductions and have to defend which projects and grants they choose.',
+        'qoralia': 'City officials who plan emission reductions and have to defend which projects and grants they choose.',
         'phonic-maps': 'Businesses with many locations, franchise operators, and the resellers who manage those locations for their clients.',
         'khebraos': 'Arabic-speaking trainers and coaches who run their own branded academy, and the students who learn there.',
         'yelo-sale': 'Fleet owners and dealerships selling vehicles, and verified bidders buying them in live auctions on web, iOS and Android.',
@@ -131,7 +131,7 @@ export const BUYER_COPY = {
       next: 'أخبرنا من سيستخدم منتجك وما الذي يجب أن يتغيّر. تكفي بضعة أسطر.',
       nextCta: 'صف مشروعك',
       usersBy: {
-        'qoralia': 'مسؤولو المدن وفرق المناخ لديهم، ممّن يخطّطون لخفض الانبعاثات ويحتاجون إلى الدفاع عن المشاريع والمنح التي يختارونها.',
+        'qoralia': 'مسؤولو المدن ممّن يخطّطون لخفض الانبعاثات ويحتاجون إلى الدفاع عن المشاريع والمنح التي يختارونها.',
         'phonic-maps': 'الشركات متعدّدة الفروع، ومشغّلو الامتياز التجاري، والموزّعون الذين يديرون تلك الفروع نيابةً عن عملائهم.',
         'khebraos': 'المدرّبون والمعلّمون الناطقون بالعربية ممّن يديرون أكاديميتهم الخاصة بعلامتهم، والطلاب الذين يتعلّمون فيها.',
         'yelo-sale': 'ملّاك الأساطيل والوكلاء الذين يبيعون المركبات، والمزايدون الموثّقون الذين يشترونها في مزادات حيّة على الويب وiOS وAndroid.',
@@ -203,7 +203,7 @@ export const BUYER_COPY = {
       next: 'Sagen Sie uns, wer Ihr Produkt nutzen wird und was sich ändern soll. Ein paar Zeilen genügen.',
       nextCta: 'Projekt beschreiben',
       usersBy: {
-        'qoralia': 'Städtische Verantwortliche und ihre Klimateams, die Emissionsminderungen planen und ihre Wahl von Projekten und Förderungen vertreten müssen.',
+        'qoralia': 'Städtische Verantwortliche, die Emissionsminderungen planen und ihre Wahl von Projekten und Förderungen vertreten müssen.',
         'phonic-maps': 'Unternehmen mit vielen Standorten, Franchise-Betreiber und die Reseller, die diese Standorte für ihre Kunden verwalten.',
         'khebraos': 'Arabischsprachige Trainer und Coaches mit eigener Akademie unter ihrer Marke, und die Lernenden dort.',
         'yelo-sale': 'Flottenbesitzer und Händler, die Fahrzeuge verkaufen, und verifizierte Bieter, die sie in Live-Auktionen im Web, auf iOS und Android kaufen.',
@@ -275,7 +275,7 @@ export const BUYER_COPY = {
       next: 'Cuéntanos quién usará tu producto y qué debería cambiar. Bastan unas líneas.',
       nextCta: 'Describe tu proyecto',
       usersBy: {
-        'qoralia': 'Responsables municipales y sus equipos de clima, que planifican la reducción de emisiones y deben justificar qué proyectos y subvenciones eligen.',
+        'qoralia': 'Responsables municipales que planifican la reducción de emisiones y deben justificar qué proyectos y subvenciones eligen.',
         'phonic-maps': 'Empresas con muchas ubicaciones, franquiciados y los revendedores que gestionan esas ubicaciones para sus clientes.',
         'khebraos': 'Formadores y coaches de habla árabe que dirigen su propia academia con su marca, y los alumnos que aprenden en ella.',
         'yelo-sale': 'Propietarios de flotas y concesionarios que venden vehículos, y pujadores verificados que los compran en subastas en directo en web, iOS y Android.',
@@ -347,7 +347,7 @@ export const BUYER_COPY = {
       next: 'Dites-nous qui utilisera votre produit et ce qui doit changer. Quelques lignes suffisent.',
       nextCta: 'Décrire votre projet',
       usersBy: {
-        'qoralia': 'Les élus et responsables municipaux et leurs équipes climat, qui planifient la réduction des émissions et doivent justifier les projets et les subventions qu’ils retiennent.',
+        'qoralia': 'Les responsables municipaux qui planifient la réduction des émissions et doivent justifier les projets et les subventions qu’ils retiennent.',
         'phonic-maps': 'Les entreprises multisites, les franchisés et les revendeurs qui gèrent ces établissements pour leurs clients.',
         'khebraos': 'Des formateurs et coachs arabophones qui gèrent leur propre académie à leur marque, et les apprenants qui s’y forment.',
         'yelo-sale': 'Des propriétaires de flottes et des concessionnaires qui vendent des véhicules, et des enchérisseurs vérifiés qui les achètent aux enchères en direct sur le web, iOS et Android.',
