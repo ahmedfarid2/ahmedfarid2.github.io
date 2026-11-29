@@ -31,6 +31,7 @@ import { renderChecklist, CHECKLIST_PDF, CHECKLIST_REQUIRED_URIS, CHECKLIST_REQU
 import { INSIGHTS, INSIGHTS_INDEX } from './insights.mjs';
 import { STUDIO_VOICE } from './studio-voice.mjs';
 import { COMPANY } from './company-copy.mjs';
+import { BUYER_COPY } from './buyer-copy.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'index.html');
@@ -4886,6 +4887,51 @@ async function snapshotVariant({ page, spec, lang, locales }) {
       }
     }
 
+    // Explain the offer in the buyer’s situation before naming the package.
+    // Run after company/studio copy and package lines, keeping prices, demo,
+    // case provenance and delivery commitments unchanged in every locale.
+    {
+      const B = copy.buyer;
+      const set = (selector, text) => {
+        const element = document.querySelector(selector);
+        if (element) element.textContent = text;
+        else warnings.push(`buyer copy: ${selector} not found`);
+      };
+      if (pageSpec.key === 'home') {
+        const title = document.querySelector('#top .hero-h1');
+        if (title) { title.innerHTML = B.hero; title.classList.add('buyer-hero'); }
+        else warnings.push('buyer copy: home hero title not found');
+        set('#top .hero-sub', B.sub);
+        set('#services .section-title', B.servicesTitle);
+        set('#services .section-sub', B.servicesSub);
+        const cards = [...document.querySelectorAll('#services .services-grid > .service-card')];
+        if (cards.length !== B.services.length) throw new Error('Buyer copy: expected three home service cards');
+        cards.forEach((card, i) => {
+          const heading = card.querySelector('.service-t');
+          const description = card.querySelector('.service-p');
+          const link = card.querySelector('a.service-link');
+          if (!heading || !description || !link) throw new Error('Buyer copy: incomplete home service card');
+          heading.textContent = B.services[i][0];
+          description.textContent = B.services[i][1];
+          link.textContent = B.services[i][2];
+          link.setAttribute('href', `${localePrefix}services/#plan-${['build', 'monthly', 'review'][i]}`);
+        });
+      }
+      if (pageSpec.key === 'home' || pageSpec.key === 'work') set('#work .section-sub', B.work);
+      if (pageSpec.sections.includes('contact')) {
+        set('#contact.cta h2, #contact.cta h1', B.contactTitle);
+        set('#contact .cta-inner > div > p', B.contactSub);
+      }
+      if (pageSpec.key === 'contact') {
+        set('#connect .section-title', B.contactTitle);
+        set('.pf-sub', B.formSub);
+        set('label[for="pf-brief"]', B.brief);
+        const brief = document.getElementById('pf-brief');
+        if (brief) brief.setAttribute('placeholder', B.placeholder);
+        else warnings.push('buyer copy: project brief field not found');
+      }
+    }
+
     // Analytics (docs/MEASUREMENT.md). The offer buttons all point at
     // #contact, which no CLICK_EVENTS pattern matches, so they counted
     // nothing; each now says which plan it was for. Booking links say where
@@ -4896,10 +4942,10 @@ async function snapshotVariant({ page, spec, lang, locales }) {
     const digitsOf = (t) => (t || '').replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/\D/g, '');
     const planCta = (a, plan) => { a.setAttribute('data-umami-event', 'plan'); a.setAttribute('data-umami-event-plan', plan); };
     document.querySelectorAll('#services .service-card').forEach((card) => {
-      const a = card.querySelector('a.service-link[href="#contact"]');
+      const a = card.querySelector('a.service-link');
       const hit = PLAN_BY_PRICE.find(([p]) => digitsOf(card.querySelector('.service-pkg')?.textContent).includes(p));
       if (a && hit) planCta(a, hit[1]);
-      else warnings.push('home: a service card has no recognised price or no #contact link — its click is not tagged');
+      else warnings.push('home: a service card has no recognised price or service link — its click is not tagged');
     });
     if (pageSpec.key === 'services') {
       for (const plan of ['review', 'build', 'monthly']) {
@@ -4950,7 +4996,7 @@ async function snapshotVariant({ page, spec, lang, locales }) {
   }, spec, locales.map((l) => l.lang), FAQ_BUYER_KEYS[lang] || FAQ_BUYER_KEYS.en, prefix, PAGE_LAYOUT, SECTION_KEYS,
     { owner: LINK_OWNER, paths: Object.fromEntries(PAGE_SPECS.map((s) => [s.key, s.suffix])) },
     NAV[lang],
-    { packagedAbove: PACKAGED_ABOVE[lang] || PACKAGED_ABOVE.en, serviceOrder: HOME_SERVICE_ORDER[lang] || HOME_SERVICE_ORDER.en, home: HOME_COPY[lang] || HOME_COPY.en, human: HUMAN_COPY[lang] || HUMAN_COPY.en, conceptHosts: CONCEPT_HOSTS, insights: INSIGHTS.map(({ slug, title, related }) => ({ slug, title, related })), caseShots: CASE_SHOTS, studio: STUDIO.suffix, foot: { name: STUDIO.name, founded: STUDIO.since, ...(STUDIO_FOOT[lang] || STUDIO_FOOT.en) }, voice: STUDIO_VOICE[lang] || [], company: COMPANY[lang] || COMPANY.en, caseService: CASE_SERVICE, provenance: CASE_PROVENANCE, provLabel: PROVENANCE_LABEL[lang] || PROVENANCE_LABEL.en, formAction: `https://formsubmit.co/${CONTACT.email}`, siteUrl: SITE_URL, impact: IMPACT_PLAIN[lang] || IMPACT_PLAIN.en, aedRate: AED_PER_USD, priceLocale: PRICE_LOCALE[lang] || 'en-AE', pricing: PRICING_TERMS[lang] || PRICING_TERMS.en, moreRecs: MORE_RECS[lang] || MORE_RECS.en,
+    { packagedAbove: PACKAGED_ABOVE[lang] || PACKAGED_ABOVE.en, serviceOrder: HOME_SERVICE_ORDER[lang] || HOME_SERVICE_ORDER.en, home: HOME_COPY[lang] || HOME_COPY.en, human: HUMAN_COPY[lang] || HUMAN_COPY.en, buyer: BUYER_COPY[lang] || BUYER_COPY.en, conceptHosts: CONCEPT_HOSTS, insights: INSIGHTS.map(({ slug, title, related }) => ({ slug, title, related })), caseShots: CASE_SHOTS, studio: STUDIO.suffix, foot: { name: STUDIO.name, founded: STUDIO.since, ...(STUDIO_FOOT[lang] || STUDIO_FOOT.en) }, voice: STUDIO_VOICE[lang] || [], company: COMPANY[lang] || COMPANY.en, caseService: CASE_SERVICE, provenance: CASE_PROVENANCE, provLabel: PROVENANCE_LABEL[lang] || PROVENANCE_LABEL.en, formAction: `https://formsubmit.co/${CONTACT.email}`, siteUrl: SITE_URL, impact: IMPACT_PLAIN[lang] || IMPACT_PLAIN.en, aedRate: AED_PER_USD, priceLocale: PRICE_LOCALE[lang] || 'en-AE', pricing: PRICING_TERMS[lang] || PRICING_TERMS.en, moreRecs: MORE_RECS[lang] || MORE_RECS.en,
       clientQuotes: CLIENT_QUOTES.map((q) => ({ provenance: q.provenance, name: q.name[lang] || q.name.en, initials: q.initials[lang] || q.initials.en, role: q.role[lang] || q.role.en, quote: q.quote[lang] || q.quote.en,
         caseStudy: q.caseStudy ? { slug: q.caseStudy, name: FLAGSHIP.find((f) => f.slug === q.caseStudy).name } : null })) }));
 
@@ -5693,6 +5739,8 @@ html:not([lang="ar"]) .hero-h1 .it{white-space:nowrap}
 .position-list li{grid-template-columns:1fr}
 /* Home: each way to work names its package and starting price. */
 .service-pkg{margin:-4px 0 12px;font-family:var(--mono);font-size:12px;color:var(--accent)}
+/* Translated outcome headings may wrap naturally on narrow screens. */
+#root .buyer-hero .it{white-space:normal;overflow-wrap:anywhere;}
 /* Testimonials: six cards read better three across on a wide screen. */
 @media (min-width:1101px){.tests.tests-many{grid-template-columns:repeat(3,1fr)}}
 /* /services/: the price in dirhams, under the dollar price. */
