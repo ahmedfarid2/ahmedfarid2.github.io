@@ -25,8 +25,8 @@ is always available.
 |---|---|---|---|---|
 | `book-call` | `where`: `nav` · `hero` · `case` · `pricing` · `contact` · `connect` · `other` | Click on any Calendly link | Opened the booking widget | Interest |
 | `call-booked` | `source`, `where`, `lang` | Calendly's popup reports `calendly.event_scheduled` to the page | **A call was booked** in the popup | Success |
-| `plan` | `plan`: `review` · `build` · `monthly` | Click on "Talk about this" (home offers) or "Book a review" / "Scope a build" / "Discuss retainer" (/services/) | Interested in that offer (Architecture Clinic, Launchpad, Partner) | Interest |
-| `services` | | Click on any link to `/services/` (nav, chooser, case-study service line) | Went to look at offers | Interest |
+| `plan` | `plan`: `review` · `build` · `monthly`; `where`: `home` · `services` · `case` | Click on a home situation card ("See the fixed-price build" …, opens that plan on /services/), on "Book a review" / "Scope a build" / "Discuss retainer" (/services/), or on a case study's "Describe your project". The last two open the /contact/ form with `?plan=` and that plan chosen | Interested in that offer (Architecture Clinic, Launchpad, Partner) | Interest |
+| `services` | case-study links only: `plan`, `where: case` | Click on any link to `/services/` (nav, chooser, case-study service line) | Went to look at offers | Interest |
 | `hero-demo` | | Home hero "Request a free demo" | Free demo interest from the hero | Interest |
 | `demo` | | Any other link to the demo page | Free demo interest | Interest |
 | `demo-submit` | | Demo form's submit button | Tried to send (may still fail validation) | Attempt |
@@ -59,7 +59,8 @@ inbox is still the real count.
    Within a minute Realtime shows `hero-demo` and `book-call` (`where: nav`).
 3. Hover a booking link and check its URL in the status bar: it now ends in
    `utm_source=test&utm_medium=check&utm_content=…&utm_term=/`.
-4. On /services/ click "Scope a build": `plan` with `plan: build`.
+4. On /services/ click "Scope a build": `plan` with `plan: build`, `where: services`,
+   and /contact/ opens with "Fixed-price build" chosen in the form.
 5. Send a real test through /contact/ with "test" in the message. You land on
    the thank-you, Realtime shows `project-form-sent` with `source: test`, and
    the email has a **Source** row:

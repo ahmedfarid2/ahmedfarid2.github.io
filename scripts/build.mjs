@@ -31,6 +31,7 @@ import { renderChecklist, CHECKLIST_PDF, CHECKLIST_REQUIRED_URIS, CHECKLIST_REQU
 import { INSIGHTS, INSIGHTS_INDEX } from './insights.mjs';
 import { STUDIO_VOICE } from './studio-voice.mjs';
 import { COMPANY } from './company-copy.mjs';
+import { BUYER_COPY } from './buyer-copy.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'index.html');
@@ -4886,6 +4887,182 @@ async function snapshotVariant({ page, spec, lang, locales }) {
       }
     }
 
+    // Explain the offer in the buyer’s situation before naming the package.
+    // Run after company/studio copy and package lines, keeping prices, demo,
+    // case provenance and delivery commitments unchanged in every locale.
+    {
+      const B = copy.buyer;
+      const set = (selector, text) => {
+        const element = document.querySelector(selector);
+        if (element) element.textContent = text;
+        else warnings.push(`buyer copy: ${selector} not found`);
+      };
+      const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+      const arrow = document.documentElement.dir === 'rtl' ? '←' : '→';
+      // Plan ids in the order of the /services/ cards, which is also the
+      // order of the plain names in PRICING_TERMS (copy.pricing.plain).
+      const PLANS = ['review', 'build', 'monthly'];
+      const contactFor = (plan) => `${localePrefix}contact/?plan=${plan}#project`;
+      if (pageSpec.key === 'home') {
+        const title = document.querySelector('#top .hero-h1');
+        if (title) { title.innerHTML = B.hero; title.classList.add('buyer-hero'); }
+        else warnings.push('buyer copy: home hero title not found');
+        set('#top .hero-sub', B.sub);
+        set('#services .section-title', B.servicesTitle);
+        set('#services .section-sub', B.servicesSub);
+        // Each card is matched to its plan by the price it shows, so a
+        // re-export that reorders the cards cannot send a visitor to the
+        // wrong plan. B.services is in build / monthly / review order.
+        const byPrice = [['1200', 'review'], ['9000', 'build'], ['3500', 'monthly']];
+        const digits = (t) => (t || '').replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/\D/g, '');
+        const cards = [...document.querySelectorAll('#services .services-grid > .service-card')];
+        if (cards.length !== B.services.length) throw new Error('Buyer copy: expected three home service cards');
+        cards.forEach((card) => {
+          const heading = card.querySelector('.service-t');
+          const description = card.querySelector('.service-p');
+          const link = card.querySelector('a.service-link');
+          const plan = (byPrice.find(([p]) => digits(card.querySelector('.service-pkg')?.textContent).includes(p)) || [])[1];
+          if (!heading || !description || !link || !plan) throw new Error('Buyer copy: home service card without a heading, text, link or recognised price');
+          const s = B.services[['build', 'monthly', 'review'].indexOf(plan)];
+          heading.textContent = s[0];
+          description.textContent = s[1];
+          link.textContent = s[2];
+          link.setAttribute('href', `${localePrefix}services/#plan-${plan}`);
+        });
+      }
+      if (pageSpec.key === 'home' || pageSpec.key === 'work') set('#work .section-sub', B.work);
+      if (pageSpec.sections.includes('contact')) {
+        set('#contact.cta h2, #contact.cta h1', B.contactTitle);
+        set('#contact .cta-inner > div > p', B.contactSub);
+      }
+      // /services/: the chooser names the same three situations as the home
+      // cards; each plan says who it suits and where its scope ends, using
+      // only terms the card already states; its button opens the project
+      // form with that plan chosen; and the delivery terms a buyer checks
+      // before committing sit right under the prices (STUDIO-SPEC 1.2/1.3).
+      if (pageSpec.key === 'services') {
+        document.querySelectorAll('#pricing .plan-guide .plan-pick-q').forEach((q, i) => { if (B.picks[i]) q.textContent = B.picks[i]; });
+        PLANS.forEach((plan, i) => {
+          const card = document.getElementById(`plan-${plan}`);
+          const tag = card && card.querySelector('.price-tag');
+          const key = card && card.querySelector('.price-key');
+          const cta = card && card.querySelector('a.price-cta');
+          if (!tag || !key || !cta) throw new Error(`Buyer copy: #plan-${plan} has no tagline, key list or button — fit, scope and form link cannot be added`);
+          const line = (cls, label, text) => { const p = el('p', cls); p.append(el('span', 'price-fit-l', label), document.createTextNode(text)); return p; };
+          tag.after(line('price-fit', B.fitLabel, B.fit[i]));
+          key.after(line('price-fit price-limit', B.limitLabel, B.limit[i]));
+          cta.setAttribute('href', contactFor(plan));
+        });
+        const terms = document.querySelector('#pricing .price-terms');
+        if (terms) {
+          const box = el('div', 'assure');
+          box.id = 'terms';
+          box.append(el('h2', 'assure-title', B.assure.title), el('p', 'assure-sub', B.assure.sub));
+          const dl = el('dl', 'assure-list');
+          for (const [term, text] of B.assure.items) { const row = el('div'); row.append(el('dt', null, term), el('dd', null, text)); dl.append(row); }
+          box.append(dl);
+          terms.after(box);
+        } else throw new Error('Buyer copy: /services/ price terms not found — "before you commit" cannot be placed');
+      }
+      // Case studies, in the order a buyer reads them: the business problem
+      // and who uses the product, the live product, what was built and what
+      // it does, then the engineering. The role line keeps saying whether it
+      // was a client project or a role Ahmed held (STUDIO-SPEC R1, item 7),
+      // in the third person. It ends with the next step for the same kind
+      // of project (CASE_SERVICE), and the form opens with that plan chosen.
+      if (pageSpec.work === 'single') {
+        const C = B.case;
+        const slug = pageSpec.flagship.slug;
+        const plan = copy.caseService[slug];
+        const body = document.querySelector('#case .case-body');
+        const shot = body && body.querySelector(':scope > .case-shot');
+        const blocks = body ? [...body.querySelectorAll(':scope > .case-block')] : [];
+        const approach = blocks.find((b) => !b.querySelector('.case-impact'));
+        const impact = blocks.find((b) => b.querySelector('.case-impact'));
+        const dd = body ? [...body.querySelectorAll('.deepdive-inner > .dd-block')] : [];
+        const problemP = dd[0] && dd[0].querySelector(':scope > p');
+        const role = body && body.querySelector('.deepdive-inner > .dd-role .lbl');
+        const prov = document.querySelector('#case .case-prov')?.getAttribute('data-prov');
+        if (shot && approach && impact && dd.length === 4 && problemP && role && C.usersBy[slug] && ['client', 'employment'].includes(prov)) {
+          const lead = (label, text) => { const b = el('div', 'case-block case-lead'); b.append(el('span', 'lbl', label), el('p', null, text)); return b; };
+          shot.before(lead(C.problem, problemP.textContent.trim()), lead(C.users, C.usersBy[slug]));
+          dd[0].remove();
+          approach.querySelector('.lbl').textContent = C.built;
+          impact.querySelector('.lbl').textContent = C.does;
+          role.textContent = C.role[prov];
+          const svcText = copy.human.caseService && copy.human.caseService[plan];
+          const next = el('div', 'case-next');
+          const go = el('a', 'btn btn-primary', `${C.nextCta} ${arrow}`);
+          go.setAttribute('href', contactFor(plan));
+          next.append(el('p', null, C.next), go);
+          if (svcText) {
+            const svc = el('a', 'case-service', `${svcText} ${arrow}`);
+            svc.setAttribute('href', `${localePrefix}services/#plan-${plan}`);
+            next.append(svc);
+          }
+          body.append(next);
+        } else throw new Error(`Buyer copy: case ${slug} is not laid out as expected (problem, approach, impact, deep dive, role, provenance)`);
+      }
+      if (pageSpec.key === 'contact') {
+        set('#connect .section-title', B.contactTitle);
+        set('.pf-sub', B.formSub);
+        // The closing block repeated the h1 word for word; on this page it
+        // offers the call instead.
+        set('#contact.cta h2, #contact.cta h1', B.talk.title);
+        set('#contact .cta-inner > div > p', B.talk.sub);
+        // Discovery-led form: who uses it, what happens today and what should
+        // change, whether a product exists, any deadline or constraint. Only
+        // name, email and the main question stay required; FormSubmit, the
+        // honeypot, _next and the submit event are untouched.
+        const F = B.form;
+        const P = copy.human.projectForm;
+        const form = document.querySelector('#project form');
+        const wrapOf = (id) => document.getElementById(id)?.closest('.pf-field');
+        const btn = form && form.querySelector('button[type="submit"]');
+        const [briefW, companyW, needW] = ['pf-brief', 'pf-company', 'pf-need'].map(wrapOf);
+        if (form && btn && briefW && companyW && needW && P) {
+          const label = (w, text, optional) => {
+            const l = w.querySelector('label');
+            l.replaceChildren(document.createTextNode(text));
+            if (optional) l.append(' ', el('span', 'opt', `(${P.optional})`));
+          };
+          const newField = (id, name, text, input, full) => {
+            const w = el('div', full ? 'pf-field full' : 'pf-field');
+            const l = el('label');
+            l.htmlFor = id;
+            w.append(l, input);
+            input.id = id;
+            input.name = name;
+            label(w, text, true);
+            return w;
+          };
+          const text = (ph) => { const i = el('input'); i.type = 'text'; if (ph) i.setAttribute('placeholder', ph); return i; };
+          const whoW = newField('pf-who', 'Who will use it', F.who, text(F.whoPh), true);
+          const existing = el('select');
+          for (const [v, t] of [['', P.choose], ...F.existingOpts.map((o) => [o, o])]) { const o = el('option', null, t); o.value = v; existing.append(o); }
+          const existingW = newField('pf-existing', 'Existing product', F.existing, existing, false);
+          const deadlineW = newField('pf-deadline', 'Deadline or constraint', F.deadline, text(F.deadlinePh), false);
+          label(briefW, F.brief, false);
+          document.getElementById('pf-brief').setAttribute('placeholder', F.briefPh);
+          label(companyW, F.company, true);
+          companyW.classList.remove('full');
+          needW.classList.remove('full');
+          for (const w of [whoW, briefW, existingW, companyW, deadlineW, needW]) btn.before(w);
+          const after = el('div', 'pf-next');
+          const ol = el('ol');
+          F.next.forEach((t) => ol.append(el('li', null, t)));
+          after.append(el('p', 'pf-next-t', F.nextTitle), ol);
+          (form.querySelector('.pf-note') || btn).after(after);
+          // ?plan=review|build|monthly (the /services/ and case-study buttons)
+          // chooses that plan in the optional "closest service" select.
+          const names = Object.fromEntries(PLANS.map((p, i) => [p, copy.pricing.plain[i]]));
+          const pick = el('script');
+          pick.textContent = `(function(){var m=/[?&]plan=(review|build|monthly)(&|$)/.exec(location.search),s=document.getElementById('pf-need'),v=${JSON.stringify(names)};if(m&&s)s.value=v[m[1]]})()`;
+          form.after(pick);
+        } else throw new Error('Buyer copy: /contact/ project form not as expected — discovery fields cannot be added');
+      }
+    }
+
     // Analytics (docs/MEASUREMENT.md). The offer buttons all point at
     // #contact, which no CLICK_EVENTS pattern matches, so they counted
     // nothing; each now says which plan it was for. Booking links say where
@@ -4894,19 +5071,33 @@ async function snapshotVariant({ page, spec, lang, locales }) {
     // tag that already carries a data-umami-event attribute.
     const PLAN_BY_PRICE = [['1200', 'review'], ['9000', 'build'], ['3500', 'monthly']];
     const digitsOf = (t) => (t || '').replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/\D/g, '');
-    const planCta = (a, plan) => { a.setAttribute('data-umami-event', 'plan'); a.setAttribute('data-umami-event-plan', plan); };
+    // `where` says which page the plan click came from (home cards, the
+    // /services/ price cards, a case study), so plan interest can be split
+    // by the page that produced it.
+    const planCta = (a, plan, where) => { a.setAttribute('data-umami-event', 'plan'); a.setAttribute('data-umami-event-plan', plan); a.setAttribute('data-umami-event-where', where); };
     document.querySelectorAll('#services .service-card').forEach((card) => {
-      const a = card.querySelector('a.service-link[href="#contact"]');
+      const a = card.querySelector('a.service-link');
       const hit = PLAN_BY_PRICE.find(([p]) => digitsOf(card.querySelector('.service-pkg')?.textContent).includes(p));
-      if (a && hit) planCta(a, hit[1]);
-      else warnings.push('home: a service card has no recognised price or no #contact link — its click is not tagged');
+      if (a && hit) planCta(a, hit[1], 'home');
+      else warnings.push('home: a service card has no recognised price or service link — its click is not tagged');
     });
     if (pageSpec.key === 'services') {
       for (const plan of ['review', 'build', 'monthly']) {
         const a = document.querySelector(`#plan-${plan} a.price-cta`);
-        if (a) planCta(a, plan);
+        if (a) planCta(a, plan, 'services');
         else warnings.push(`services: #plan-${plan} has no .price-cta — its click is not tagged`);
       }
+    }
+    // Case studies: the button to the form is plan interest; the links to the
+    // plan's description stay `services` clicks, now with the plan and page.
+    if (pageSpec.work === 'single') {
+      const plan = copy.caseService[pageSpec.flagship.slug];
+      document.querySelectorAll('#case .case-next a.btn').forEach((a) => planCta(a, plan, 'case'));
+      document.querySelectorAll('#case a.case-service').forEach((a) => {
+        a.setAttribute('data-umami-event', 'services');
+        a.setAttribute('data-umami-event-plan', plan);
+        a.setAttribute('data-umami-event-where', 'case');
+      });
     }
     document.querySelectorAll('a[href*="calendly.com"]').forEach((a) => {
       const where = a.closest('.case-cta') ? 'case'
@@ -4950,7 +5141,7 @@ async function snapshotVariant({ page, spec, lang, locales }) {
   }, spec, locales.map((l) => l.lang), FAQ_BUYER_KEYS[lang] || FAQ_BUYER_KEYS.en, prefix, PAGE_LAYOUT, SECTION_KEYS,
     { owner: LINK_OWNER, paths: Object.fromEntries(PAGE_SPECS.map((s) => [s.key, s.suffix])) },
     NAV[lang],
-    { packagedAbove: PACKAGED_ABOVE[lang] || PACKAGED_ABOVE.en, serviceOrder: HOME_SERVICE_ORDER[lang] || HOME_SERVICE_ORDER.en, home: HOME_COPY[lang] || HOME_COPY.en, human: HUMAN_COPY[lang] || HUMAN_COPY.en, conceptHosts: CONCEPT_HOSTS, insights: INSIGHTS.map(({ slug, title, related }) => ({ slug, title, related })), caseShots: CASE_SHOTS, studio: STUDIO.suffix, foot: { name: STUDIO.name, founded: STUDIO.since, ...(STUDIO_FOOT[lang] || STUDIO_FOOT.en) }, voice: STUDIO_VOICE[lang] || [], company: COMPANY[lang] || COMPANY.en, caseService: CASE_SERVICE, provenance: CASE_PROVENANCE, provLabel: PROVENANCE_LABEL[lang] || PROVENANCE_LABEL.en, formAction: `https://formsubmit.co/${CONTACT.email}`, siteUrl: SITE_URL, impact: IMPACT_PLAIN[lang] || IMPACT_PLAIN.en, aedRate: AED_PER_USD, priceLocale: PRICE_LOCALE[lang] || 'en-AE', pricing: PRICING_TERMS[lang] || PRICING_TERMS.en, moreRecs: MORE_RECS[lang] || MORE_RECS.en,
+    { packagedAbove: PACKAGED_ABOVE[lang] || PACKAGED_ABOVE.en, serviceOrder: HOME_SERVICE_ORDER[lang] || HOME_SERVICE_ORDER.en, home: HOME_COPY[lang] || HOME_COPY.en, human: HUMAN_COPY[lang] || HUMAN_COPY.en, buyer: BUYER_COPY[lang] || BUYER_COPY.en, conceptHosts: CONCEPT_HOSTS, insights: INSIGHTS.map(({ slug, title, related }) => ({ slug, title, related })), caseShots: CASE_SHOTS, studio: STUDIO.suffix, foot: { name: STUDIO.name, founded: STUDIO.since, ...(STUDIO_FOOT[lang] || STUDIO_FOOT.en) }, voice: STUDIO_VOICE[lang] || [], company: COMPANY[lang] || COMPANY.en, caseService: CASE_SERVICE, provenance: CASE_PROVENANCE, provLabel: PROVENANCE_LABEL[lang] || PROVENANCE_LABEL.en, formAction: `https://formsubmit.co/${CONTACT.email}`, siteUrl: SITE_URL, impact: IMPACT_PLAIN[lang] || IMPACT_PLAIN.en, aedRate: AED_PER_USD, priceLocale: PRICE_LOCALE[lang] || 'en-AE', pricing: PRICING_TERMS[lang] || PRICING_TERMS.en, moreRecs: MORE_RECS[lang] || MORE_RECS.en,
       clientQuotes: CLIENT_QUOTES.map((q) => ({ provenance: q.provenance, name: q.name[lang] || q.name.en, initials: q.initials[lang] || q.initials.en, role: q.role[lang] || q.role.en, quote: q.quote[lang] || q.quote.en,
         caseStudy: q.caseStudy ? { slug: q.caseStudy, name: FLAGSHIP.find((f) => f.slug === q.caseStudy).name } : null })) }));
 
@@ -5693,6 +5884,49 @@ html:not([lang="ar"]) .hero-h1 .it{white-space:nowrap}
 .position-list li{grid-template-columns:1fr}
 /* Home: each way to work names its package and starting price. */
 .service-pkg{margin:-4px 0 12px;font-family:var(--mono);font-size:12px;color:var(--accent)}
+/* Home hero: the headline names what is built and for whom, so it is longer
+   than a slogan; a smaller size keeps the buttons on a phone’s first screen.
+   The gold words may wrap (two words, in every locale). */
+#root .hero-h1.buyer-hero{font-size:min(clamp(38px,6.2vw,92px),9.5vh);line-height:1.02;}
+#root .buyer-hero .it{white-space:normal;overflow-wrap:break-word;}
+/* /services/: who each plan suits, and where its scope ends. */
+.price-fit{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--ink);}
+.price-fit-l{display:block;margin-bottom:4px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+.price-limit{margin:0 0 14px;color:var(--ink-mute);}
+/* /services/: the delivery terms a buyer checks before committing. */
+.assure{margin-top:56px;padding-top:32px;border-top:1px solid var(--line);}
+.assure-title{margin:0;font-size:clamp(24px,3vw,32px);font-weight:500;letter-spacing:-.02em;color:var(--ink);}
+.assure-sub{margin:10px 0 0;color:var(--ink-mute);}
+.assure-list{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:24px 0 0;}
+@media (min-width:640px){.assure-list{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (min-width:900px){.assure-list{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media (min-width:1200px){.assure-list{grid-template-columns:repeat(5,minmax(0,1fr));}}
+.assure-list > div{padding:20px;border:1px solid var(--line-strong);border-radius:14px;background:var(--bg-elev);}
+.assure-list dt{margin:0 0 8px;font-weight:500;color:var(--ink);}
+.assure-list dd{margin:0;font-size:15px;line-height:1.55;color:var(--ink-mute);}
+/* Case studies: the problem and the people it is for lead the page; the
+   next step closes it. */
+.case-next{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:24px;border:1px solid var(--line-strong);border-radius:14px;background:var(--bg-elev);}
+.case-next p{margin:0;color:var(--ink);font-size:16.5px;line-height:1.55;}
+/* Closing call-to-action on a phone: the trust list is width:max-content,
+   and in an auto grid track its longest line ("Larger scopes: …") set the
+   whole block’s width, pushing the buttons and lines past the screen edge. */
+@media (max-width:760px){#root .contact-paths{grid-template-columns:minmax(0,1fr);}}
+/* /contact/ on a phone: the email address did not wrap, so its card grew
+   past the clipped channel grid and cut off the line under it. */
+@media (max-width:760px){#root .connect-grid{grid-template-columns:minmax(0,1fr);}#root .connect-handle{white-space:normal;overflow-wrap:anywhere;}}
+/* Case studies: a long single word in a capability tile (German
+   “Sammelantworten” at 1024px) widened its column and cut off the third
+   tile; columns now share the width and the word breaks with a hyphen. */
+#root .case-impact{grid-template-columns:repeat(3,minmax(0,1fr));}
+#root .case-impact-cell .v{hyphens:auto;overflow-wrap:break-word;}
+@media (max-width:560px){#root #case .case-impact{grid-template-columns:1fr;}}
+/* /contact/: what happens after sending the form. */
+.pf-next{grid-column:1 / -1;padding-top:18px;border-top:1px solid var(--line);}
+.pf-next-t{margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);}
+.pf-next ol{margin:0;padding-inline-start:20px;display:grid;gap:6px;color:var(--ink-mute);font-size:14px;line-height:1.5;}
+/* Arabic letters join; letter-spacing pulls them apart. */
+[lang=ar] .price-fit-l,[lang=ar] .pf-next-t{letter-spacing:0;}
 /* Testimonials: six cards read better three across on a wide screen. */
 @media (min-width:1101px){.tests.tests-many{grid-template-columns:repeat(3,1fr)}}
 /* /services/: the price in dirhams, under the dollar price. */
