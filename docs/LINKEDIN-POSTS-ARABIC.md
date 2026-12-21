@@ -1,7 +1,5 @@
 # ١٢ منشور لينكدإن بالعربي — جاهزة للنشر
 
-> **Superseded (21 Dec 2026) by [`LINKEDIN-PLAN-2027.md`](LINKEDIN-PLAN-2027.md).** Written for client acquisition; while employed full-time, LinkedIn carries no service offers, no booking links and no "work with me" posts. Kept for reference only.
-
 النسخة العربية من `LINKEDIN-POSTS-30-DAYS.md`. **ليست ترجمة حرفية** — أُعيدت صياغتها
 لتقرأ كعربية طبيعية، مع إبقاء المصطلحات التقنية بالإنجليزية كما ينطقها المهندسون فعليًا.
 

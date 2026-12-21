@@ -1,7 +1,5 @@
 # 30 Days of LinkedIn Posts — Ready to Paste
 
-> **Superseded (21 Dec 2026) by [`LINKEDIN-PLAN-2027.md`](LINKEDIN-PLAN-2027.md).** Written for client acquisition; while employed full-time, LinkedIn carries no service offers, no booking links and no "work with me" posts. Kept for reference only.
-
 Twelve posts (3/week × 4 weeks), written from **your real case studies**. Every
 technical claim here is already true from your portfolio — nothing invented.
 
