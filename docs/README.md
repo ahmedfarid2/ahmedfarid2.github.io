@@ -13,6 +13,7 @@ are **repo-only** (the build does not deploy `.md` files or the `docs/` and
 | [`TESTIMONIAL-REQUESTS.md`](TESTIMONIAL-REQUESTS.md) | **Three messages, ready to send** — Compass Med, Khebra, Proven. Plus the follow-up, a drafting template for when they ask you to write it, and the line not to cross. |
 | [`COLD-EMAIL-AND-PAID-ADS.md`](COLD-EMAIL-AND-PAID-ADS.md) | The two paid channels: cold-email deliverability setup + a 4-email sequence built on the "they're hiring" signal, and where to put a $200/month ad budget (and why not TikTok). |
 | [`GROWTH-PLAN.md`](GROWTH-PLAN.md) | The master consultation — diagnosis (why "good SEO" ≠ clients), channel strategy, and a 90-day roadmap. The *why* behind the sprint. |
+| [`LINKEDIN-PLAN-2027.md`](LINKEDIN-PLAN-2027.md) | **Current LinkedIn plan (Jan–Feb 2027).** Production-correctness positioning, Mon/Wed/Fri cadence, posts 1–6 written, no service offers while employed. Replaces the three files below. |
 | [`LINKEDIN-PLAYBOOK.md`](LINKEDIN-PLAYBOOK.md) | The system: profile setup, content pillars, 30-day calendar, and warm-outreach/referral DM scripts. |
 | [`LINKEDIN-POSTS-30-DAYS.md`](LINKEDIN-POSTS-30-DAYS.md) | **12 finished posts, ready to paste** — written from your real case studies (Yelo Sale, Recovery Advisers, KhebraOS, Phonic Maps, RevealSite). |
 | [`LINKEDIN-POSTS-ARABIC.md`](LINKEDIN-POSTS-ARABIC.md) | **The same 12 posts in Arabic** — rewritten to read naturally, not translated. Your least-contested audience: almost nobody writes senior architecture content in Arabic. |

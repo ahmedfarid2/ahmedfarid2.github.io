@@ -1,5 +1,7 @@
 # LinkedIn Playbook — Turning 25k Followers Into Clients
 
+> **Superseded (21 Dec 2026) by [`LINKEDIN-PLAN-2027.md`](LINKEDIN-PLAN-2027.md).** Written for client acquisition; while employed full-time, LinkedIn carries no service offers, no booking links and no "work with me" posts. Kept for reference only.
+
 Your 25,000+ followers are the biggest client-acquisition asset most freelancers
 never get. Right now they read and scroll past. This playbook turns that
 audience into discovery calls.
