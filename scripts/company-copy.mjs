@@ -82,7 +82,7 @@ export const COMPANY = {
       eyebrow: 'The studio',
       h1: ['A senior-led software studio, founded by ', 'Ahmed Farid', '.'],
       p: [
-        'Ahmed Farid Studio designs, builds and runs custom software for founders, CTOs and growing businesses: multi-tenant SaaS platforms, web and mobile apps, AI features and internal tools, from the first architecture decision to production and the support after launch. We work from Dubai, on Gulf time, with clients in the region and abroad.',
+        'Ahmed Farid Studio designs, builds and runs custom software for founders, CTOs and growing businesses: multi-tenant SaaS platforms, web and mobile apps, AI features and internal tools, from the first architecture decision to production and the support after launch. We work from Dubai, on Gulf time, with clients in the region and abroad. We scope the problem with your team, connect to the systems you already run, and stay after launch.',
         'Ahmed founded the studio in 2022 and leads every engagement: he scopes the work, owns the architecture and stays your single point of contact. He has spent over six years shipping production systems, including engineering roles at product companies in the Gulf and the US; case studies from those roles are labelled as in-house work, never as studio clients. Larger builds are delivered with the studio’s senior-led team of 7+.',
       ],
       facts: [['2022', 'Studio founded'], ['7+', 'People on the senior-led team'], ['4', 'Client projects a quarter'], ['6+ yrs', 'Founder in production software']],
@@ -142,7 +142,7 @@ export const COMPANY = {
       eyebrow: 'الاستوديو',
       h1: ['استوديو برمجيات بقيادة كبار المهندسين، أسّسه ', 'أحمد فريد', '.'],
       p: [
-        'يصمّم Ahmed Farid Studio برمجيات مخصّصة ويبنيها ويشغّلها للمؤسّسين والمديرين التقنيين والشركات النامية: منصّات SaaS متعدّدة المستأجرين، وتطبيقات ويب وجوّال، ومزايا ذكاء اصطناعي، وأدوات داخلية، من أول قرار معماري حتى الإنتاج والدعم بعد الإطلاق. نعمل من دبي بتوقيت الخليج، مع عملاء في المنطقة وخارجها.',
+        'يصمّم Ahmed Farid Studio برمجيات مخصّصة ويبنيها ويشغّلها للمؤسّسين والمديرين التقنيين والشركات النامية: منصّات SaaS متعدّدة المستأجرين، وتطبيقات ويب وجوّال، ومزايا ذكاء اصطناعي، وأدوات داخلية، من أول قرار معماري حتى الإنتاج والدعم بعد الإطلاق. نعمل من دبي بتوقيت الخليج، مع عملاء في المنطقة وخارجها. نحدّد المشكلة مع فريقك، ونربط الحل بالأنظمة التي تعمل بها أصلًا، ونبقى معك بعد الإطلاق.',
         'أسّس أحمد الاستوديو عام ٢٠٢٢ ويقود كل تعاقد بنفسه: يحدّد النطاق، ويتولّى المعمارية، ويبقى نقطة تواصلك الوحيدة. أمضى أكثر من ست سنوات في إطلاق أنظمة إلى الإنتاج، منها أدوار هندسية في شركات منتجات في الخليج والولايات المتحدة؛ ودراسات الحالة من تلك الأدوار مُعلَّمة كعمل داخلي، لا كعملاء للاستوديو. أمّا المشاريع الأكبر فيسلّمها فريق الاستوديو من أكثر من ٧ أشخاص بقيادة مهندس أول.',
       ],
       facts: [['٢٠٢٢', 'تأسيس الاستوديو'], ['٧+', 'فريق بقيادة كبار المهندسين'], ['٤', 'مشاريع عملاء كل ربع سنة'], ['+٦ سنوات', 'خبرة المؤسّس في الإنتاج']],
@@ -202,7 +202,7 @@ export const COMPANY = {
       eyebrow: 'Das Studio',
       h1: ['Ein Softwarestudio unter Senior-Leitung, gegründet von ', 'Ahmed Farid', '.'],
       p: [
-        'Ahmed Farid Studio konzipiert, baut und betreibt Individualsoftware für Gründer, CTOs und wachsende Unternehmen: Multi-Tenant-SaaS-Plattformen, Web- und Mobile-Apps, KI-Funktionen und interne Tools, von der ersten Architekturentscheidung bis zum Produktivbetrieb und dem Support nach dem Launch. Wir arbeiten aus Dubai, in Golf-Zeit, mit Kunden in der Region und darüber hinaus.',
+        'Ahmed Farid Studio konzipiert, baut und betreibt Individualsoftware für Gründer, CTOs und wachsende Unternehmen: Multi-Tenant-SaaS-Plattformen, Web- und Mobile-Apps, KI-Funktionen und interne Tools, von der ersten Architekturentscheidung bis zum Produktivbetrieb und dem Support nach dem Launch. Wir arbeiten aus Dubai, in Golf-Zeit, mit Kunden in der Region und darüber hinaus. Wir klären das Problem mit Ihrem Team, binden Ihre bestehenden Systeme an und bleiben auch nach dem Launch dabei.',
         'Ahmed hat das Studio 2022 gegründet und leitet jedes Projekt selbst: Er legt den Umfang fest, verantwortet die Architektur und bleibt Ihr einziger Ansprechpartner. Er bringt über sechs Jahre mit Produktionssystemen mit, darunter Engineering-Rollen bei Produktfirmen am Golf und in den USA; Fallstudien aus diesen Rollen sind als interne Arbeit gekennzeichnet, nie als Studio-Kunden. Größere Projekte liefert das Studio-Team aus 7+ Personen unter Senior-Leitung.',
       ],
       facts: [['2022', 'Studio gegründet'], ['7+', 'Personen im Team unter Senior-Leitung'], ['4', 'Kundenprojekte pro Quartal'], ['6+ Jahre', 'Gründer in Produktions-Software']],
@@ -261,7 +261,7 @@ export const COMPANY = {
       eyebrow: 'El estudio',
       h1: ['Un estudio de software con liderazgo sénior, fundado por ', 'Ahmed Farid', '.'],
       p: [
-        'Ahmed Farid Studio diseña, construye y opera software a medida para fundadores, CTO y empresas en crecimiento: plataformas SaaS multi-tenant, apps web y móviles, funciones de IA y herramientas internas, desde la primera decisión de arquitectura hasta producción y el soporte tras el lanzamiento. Trabajamos desde Dubái, en horario del Golfo, con clientes en la región y fuera de ella.',
+        'Ahmed Farid Studio diseña, construye y opera software a medida para fundadores, CTO y empresas en crecimiento: plataformas SaaS multi-tenant, apps web y móviles, funciones de IA y herramientas internas, desde la primera decisión de arquitectura hasta producción y el soporte tras el lanzamiento. Trabajamos desde Dubái, en horario del Golfo, con clientes en la región y fuera de ella. Definimos el problema con tu equipo, nos conectamos a los sistemas que ya usas y seguimos contigo tras el lanzamiento.',
         'Ahmed fundó el estudio en 2022 y dirige cada proyecto: define el alcance, se encarga de la arquitectura y sigue siendo tu único interlocutor. Lleva más de seis años lanzando sistemas a producción, incluidos puestos de ingeniería en empresas de producto del Golfo y de EE. UU.; los casos de esos puestos están señalados como trabajo en plantilla, nunca como clientes del estudio. Los proyectos más grandes los entrega el equipo del estudio, de más de 7 personas con liderazgo sénior.',
       ],
       facts: [['2022', 'Estudio fundado'], ['7+', 'Personas en el equipo, con liderazgo sénior'], ['4', 'Proyectos de clientes por trimestre'], ['6+ años', 'Del fundador en software en producción']],
@@ -321,7 +321,7 @@ export const COMPANY = {
       eyebrow: 'Le studio',
       h1: ['Un studio logiciel dirigé par des seniors, fondé par ', 'Ahmed Farid', '.'],
       p: [
-        'Ahmed Farid Studio conçoit, construit et fait tourner des logiciels sur mesure pour fondateurs, CTO et entreprises en croissance : plateformes SaaS multi-tenant, applications web et mobiles, fonctions IA et outils internes, de la première décision d’architecture à la production et au support après le lancement. Nous travaillons depuis Dubaï, à l’heure du Golfe, avec des clients dans la région et au-delà.',
+        'Ahmed Farid Studio conçoit, construit et fait tourner des logiciels sur mesure pour fondateurs, CTO et entreprises en croissance : plateformes SaaS multi-tenant, applications web et mobiles, fonctions IA et outils internes, de la première décision d’architecture à la production et au support après le lancement. Nous travaillons depuis Dubaï, à l’heure du Golfe, avec des clients dans la région et au-delà. Nous cadrons le problème avec votre équipe, nous nous connectons aux systèmes que vous utilisez déjà et nous restons après le lancement.',
         'Ahmed a fondé le studio en 2022 et dirige chaque mission : il cadre le travail, porte l’architecture et reste votre unique interlocuteur. Il a plus de six ans de systèmes livrés en production, dont des postes d’ingénieur dans des entreprises produit du Golfe et des États-Unis ; les études de cas issues de ces postes sont signalées comme travail en interne, jamais comme clients du studio. Les projets plus larges sont livrés par l’équipe du studio, plus de 7 personnes encadrées par des seniors.',
       ],
       facts: [['2022', 'Studio fondé'], ['7+', 'Personnes dans l’équipe, encadrée par des seniors'], ['4', 'Projets clients par trimestre'], ['6+ ans', 'Du fondateur en logiciel de production']],
